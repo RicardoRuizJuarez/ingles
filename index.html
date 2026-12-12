@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Learn English</title>
+  <meta name="theme-color" content="#2d4bd8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="crumbs">
+        <button class="btn link back hidden" id="btn-back">← Back</button>
+        <h1 id="title">Learn English</h1>
+      </div>
+      <div class="top-right">
+        <div class="progress" id="progress"></div>
+        <button class="sound-toggle" id="btn-sound" title="Sound on / off">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main menu -->
+    <section id="screen-home" class="screen-plain">
+      <div class="install-bar hidden" id="install-bar">
+        <span>Install this app on your phone: it opens like a normal app and works offline.</span>
+        <button class="btn primary" id="btn-install">Install</button>
+      </div>
+      <div class="cards">
+        <button class="card" data-deck="pv">
+          <span class="card-icon">🔤</span>
+          <span class="card-title">Phrasal Verbs</span>
+          <span class="card-sub">Meanings and usage of the most common phrasal verbs</span>
+        </button>
+        <button class="card" data-deck="verbs">
+          <span class="card-icon">🏃</span>
+          <span class="card-title">Verbs</span>
+          <span class="card-sub">Common verbs, tricky pairs (borrow / lend, say / tell…), false friends and pictures</span>
+        </button>
+        <button class="card" data-deck="pron">
+          <span class="card-icon">🗣️</span>
+          <span class="card-title">Pronunciation</span>
+          <span class="card-sub">IPA symbols (/θ/, /æ/, /ɝː/…), hard words and listening practice</span>
+        </button>
+        <button class="card" data-screen="game">
+          <span class="card-icon">⏱️</span>
+          <span class="card-title">Basta! (Game)</span>
+          <span class="card-sub">A random letter, 10 seconds: type as many English words as you can</span>
+        </button>
+        <div class="card disabled">
+          <span class="card-icon">🧩</span>
+          <span class="card-title">Coming soon</span>
+          <span class="card-sub">More exercises on the way</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deck menu (filled by app.js) -->
+    <section id="screen-deck" class="screen-plain hidden">
+      <div id="deck-units"></div>
+      <button class="btn link" id="btn-reset">Reset progress</button>
+    </section>
+
+    <!-- Question -->
+    <!-- Sounds of English (filled by app.js) -->
+    <section id="screen-sounds" class="screen-plain hidden">
+      <p class="muted">Tap a word to listen. American English. Cards marked in orange are the hardest for Spanish speakers.</p>
+      <div id="sounds"></div>
+    </section>
+
+    <!-- Basta! game -->
+    <section id="screen-game" class="screen hidden">
+      <div id="game-intro" class="game-intro">
+        <p class="lead">You get a <strong>random letter</strong> and <strong>10 seconds</strong>. Type as many English words as you can that start with that letter. Press <strong>Enter</strong> (or <strong>OK</strong>) after each word.</p>
+        <p class="muted" id="game-best"></p>
+        <button class="btn primary big" id="btn-game-start">Start</button>
+      </div>
+
+      <div id="game-play" class="hidden">
+        <div class="game-top">
+          <div class="game-letter" id="game-letter"></div>
+          <div class="game-stats">
+            <div class="game-time" id="game-time">10.0</div>
+            <div class="game-score">Words: <strong id="game-score">0</strong></div>
+          </div>
+        </div>
+        <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+        <form id="game-form" class="game-form">
+          <input type="text" id="game-input" class="game-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Type a word">
+          <button type="submit" class="btn primary game-ok">OK</button>
+        </form>
+        <div class="game-msg" id="game-msg"></div>
+        <ul class="game-words" id="game-words"></ul>
+      </div>
+
+      <div id="game-end" class="hidden">
+        <h2 class="score" id="game-result"></h2>
+        <p class="muted" id="game-record"></p>
+        <h2>Your words</h2>
+        <ul class="summary" id="game-valid"></ul>
+        <div id="game-invalid-box" class="hidden">
+          <h2>Not valid</h2>
+          <ul class="game-invalid" id="game-invalid"></ul>
+        </div>
+        <h2>Ideas for next time</h2>
+        <div class="sound-examples" id="game-ideas"></div>
+        <p class="question">Do you want to play again?</p>
+        <div class="actions">
+          <button class="btn primary" id="btn-game-again">Yes, new letter</button>
+          <button class="btn" id="btn-game-menu">No, back to menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-quiz" class="screen hidden">
+      <div class="prompt-label" id="prompt-label"></div>
+      <div class="prompt-row">
+        <div class="prompt" id="prompt"></div>
+        <button class="speak hidden" id="btn-speak-prompt" title="Listen">🔊</button>
+      </div>
+      <div class="prompt-ipa ipa hidden" id="prompt-ipa"></div>
+      <div id="groups"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="example hidden" id="example"></div>
+      <div class="actions">
+        <button class="btn primary" id="btn-check" disabled>Check</button>
+        <button class="btn primary hidden" id="btn-next">Next</button>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="screen-end" class="screen hidden">
+      <h2 class="score" id="score-title"></h2>
+      <ul class="summary" id="summary"></ul>
+      <p class="question">Do you want to keep going?</p>
+      <div class="actions">
+        <button class="btn primary" id="btn-yes">Yes, 10 more</button>
+        <button class="btn" id="btn-repeat">Repeat the same ones</button>
+        <button class="btn" id="btn-no">No, back to menu</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Voice answers (speech recognition) -->
+  <div class="mic-msg hidden" id="mic-msg" role="status" aria-live="polite"></div>
+  <button class="mic-fab hidden" id="btn-mic" title="Answer with your voice">🎤</button>
+
+  <script src="data/phrasal-verbs.js"></script>
+  <script src="data/meanings-en.js"></script>
+  <script src="data/verbs.js"></script>
+  <script src="data/verb-pictures.js"></script>
+  <script src="data/verb-forms.js"></script>
+  <script src="data/ipa.js"></script>
+  <script src="data/pronunciation.js"></script>
+  <script src="data/dictionary.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Offline support (only works over http://localhost or https://, not file://)
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+    }
+  </script>
+</body>
+</html>
